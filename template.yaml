@@ -1,0 +1,49 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Alexa AI Assistant Skill (ChatGPT / Claude)
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 512
+    Runtime: nodejs22.x
+    Environment:
+      Variables:
+        DEFAULT_AI: !Ref DefaultAI
+        SECRET_NAME: !Ref SecretName
+
+Parameters:
+  DefaultAI:
+    Type: String
+    Default: claude
+    AllowedValues:
+      - claude
+      - openai
+    Description: Which AI to use by default
+
+  SecretName:
+    Type: String
+    Default: alexa-ai-keys
+    Description: Name of the Secrets Manager secret containing API keys
+
+Resources:
+  AlexaSkillFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: dist/index.handler
+      CodeUri: lambda/
+      Description: Alexa skill handler that routes queries to Claude or ChatGPT
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - secretsmanager:GetSecretValue
+              Resource: !Sub arn:aws:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:${SecretName}*
+      Events:
+        AlexaSkillEvent:
+          Type: AlexaSkill
+
+Outputs:
+  AlexaSkillFunctionArn:
+    Description: Lambda Function ARN for the Alexa skill endpoint
+    Value: !GetAtt AlexaSkillFunction.Arn

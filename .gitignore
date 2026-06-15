@@ -1,0 +1,4 @@
+node_modules/
+lambda/node_modules/
+*.env
+.env.*

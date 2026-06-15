@@ -1,0 +1,30 @@
+{
+  "manifest": {
+    "publishingInformation": {
+      "locales": {
+        "ja-JP": {
+          "name": "AIアシスタント",
+          "summary": "ChatGPTまたはClaudeに質問できるスキルです",
+          "description": "AlexaからChatGPTまたはClaudeに質問を投げ、AIの回答を音声で受け取ることができます。",
+          "examplePhrases": [
+            "アレクサ、AIアシスタントを開いて",
+            "アレクサ、AIアシスタントを開いて量子コンピュータとは何ですか"
+          ],
+          "keywords": ["AI", "ChatGPT", "Claude", "質問", "アシスタント"]
+        }
+      },
+      "isAvailableWorldwide": false,
+      "testingInstructions": "開発者テスト用",
+      "category": "KNOWLEDGE_AND_TRIVIA",
+      "distributionCountries": []
+    },
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "sourceDir": "lambda"
+        }
+      }
+    },
+    "manifestVersion": "1.0"
+  }
+}

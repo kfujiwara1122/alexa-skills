@@ -1,0 +1,23 @@
+{
+  "name": "alexa-ai-skill",
+  "version": "1.0.0",
+  "description": "Alexa skill that routes queries to ChatGPT or Claude",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node22 --outfile=dist/index.js --external:@aws-sdk/*",
+    "build:watch": "npm run build -- --watch",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ask-sdk-core": "^2.14.0",
+    "ask-sdk-model": "^1.86.0",
+    "@anthropic-ai/sdk": "^0.40.0",
+    "openai": "^4.80.0",
+    "@aws-sdk/client-secrets-manager": "^3.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0"
+  }
+}
